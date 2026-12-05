@@ -1,0 +1,15 @@
+reviews:
+  code: true
+  ui: false
+  qa: true
+qa:
+  flows:
+    - name: Sign up, then sign in again
+      steps: |
+        Create an account with a fresh email and an 8+ character password and check you land in the app.
+        Sign out. On the sign-in form, first try a wrong password, then the correct one, and check you get in.
+    - name: Show / hide password
+      steps: |
+        On the sign-in form, type a password and use the show/hide password control.
+        The password should become visible and hidden again without submitting the form.
+  explore: 6m
