@@ -15,6 +15,7 @@
 	let errorText = $state('');
 	let loading = $state(false);
 	let googleLoading = $state(false);
+	let showPassword = $state(false);
 
 	const title = $derived(mode === 'sign-in' ? 'Welcome back' : 'Create your account');
 	const submitLabel = $derived(mode === 'sign-in' ? 'Sign in' : 'Create account');
@@ -44,6 +45,7 @@
 			errorText = authErrorMessage(result.error, fallback);
 			return;
 		}
+		loading = false;
 		await goto(resolve(data.redirectTo as '/'), { replaceState: true });
 	}
 
@@ -77,7 +79,6 @@
 			}
 		} catch (error) {
 			errorText = error instanceof Error ? error.message : 'Authentication failed';
-		} finally {
 			loading = false;
 		}
 	}
@@ -148,14 +149,22 @@
 
 			<label class="block space-y-2">
 				<span class="font-label-md text-label-md uppercase text-text-muted">Password</span>
-				<input
-					class="w-full rounded-lg border border-border-subtle bg-surface-container px-3 py-2.5 font-body-sm text-body-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-outline"
-					bind:value={password}
-					type="password"
-					autocomplete={mode === 'sign-in' ? 'current-password' : 'new-password'}
-					placeholder="At least 8 characters"
-					required
-				/>
+				<div class="relative">
+					<input
+						class="w-full rounded-lg border border-border-subtle bg-surface-container px-3 py-2.5 pr-11 font-body-sm text-body-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-outline"
+						bind:value={password}
+						type={showPassword ? 'text' : 'password'}
+						autocomplete={mode === 'sign-in' ? 'current-password' : 'new-password'}
+						placeholder="At least 8 characters"
+						required
+					/>
+					<button
+						class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-text-muted hover:text-text-primary"
+						onclick={() => (showPassword = !showPassword)}
+					>
+						<span class="material-symbols-outlined !text-[20px]">{showPassword ? 'visibility_off' : 'visibility'}</span>
+					</button>
+				</div>
 			</label>
 
 			<button
